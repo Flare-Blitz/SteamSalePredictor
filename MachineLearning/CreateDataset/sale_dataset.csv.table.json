@@ -1,0 +1,976 @@
+{
+  "columns": [
+    {
+      "width": 53,
+      "minWidth": 40,
+      "download": false,
+      "formatter": "rowSelection",
+      "titleFormatter": "rowSelection",
+      "resizable": true,
+      "headerSort": false
+    },
+    {
+      "field": "app_id",
+      "title": "app_id",
+      "width": 101,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "name",
+      "title": "name",
+      "width": 272,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "string",
+      "headerSort": true
+    },
+    {
+      "field": "price",
+      "title": "price",
+      "width": 90,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "currency",
+      "title": "currency",
+      "width": 115,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "string",
+      "headerSort": true
+    },
+    {
+      "field": "coming_soon",
+      "title": "coming_soon",
+      "width": 145,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "string",
+      "headerSort": true
+    },
+    {
+      "field": "publisher_game_count",
+      "title": "publisher_game_count",
+      "width": 205,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "release_year",
+      "title": "release_year",
+      "width": 140,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "string",
+      "headerSort": true
+    },
+    {
+      "field": "release_month",
+      "title": "release_month",
+      "width": 153,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "release_day",
+      "title": "release_day",
+      "width": 135,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_single_player",
+      "title": "category_single_player",
+      "width": 207,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_multi_player",
+      "title": "category_multi_player",
+      "width": 201,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_shared_split_screen",
+      "title": "category_shared_split_screen",
+      "width": 252,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_steam_achievements",
+      "title": "category_steam_achievements",
+      "width": 258,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_full_controller_support",
+      "title": "category_full_controller_support",
+      "width": 269,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_steam_trading_cards",
+      "title": "category_steam_trading_cards",
+      "width": 259,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_steam_cloud",
+      "title": "category_steam_cloud",
+      "width": 204,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_steam_leaderboards",
+      "title": "category_steam_leaderboards",
+      "width": 254,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_remote_play_together",
+      "title": "category_remote_play_together",
+      "width": 264,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_family_sharing",
+      "title": "category_family_sharing",
+      "width": 215,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_action",
+      "title": "genre_action",
+      "width": 142,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "sales_since_cutoff",
+      "title": "sales_since_cutoff",
+      "width": 179,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "last_sale_year",
+      "title": "last_sale_year",
+      "width": 150,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "string",
+      "headerSort": true
+    },
+    {
+      "field": "last_sale_month",
+      "title": "last_sale_month",
+      "width": 164,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "last_sale_day",
+      "title": "last_sale_day",
+      "width": 145,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "average_time_between_sales",
+      "title": "average_time_between_sales",
+      "width": 249,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "average_discount",
+      "title": "average_discount",
+      "width": 172,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "max_discount",
+      "title": "max_discount",
+      "width": 148,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "last_discount",
+      "title": "last_discount",
+      "width": 144,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "previous_discount_length",
+      "title": "previous_discount_length",
+      "width": 225,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "has_previous_sale",
+      "title": "has_previous_sale",
+      "width": 177,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "target_days",
+      "title": "target_days",
+      "width": 156,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_partial_controller_support",
+      "title": "category_partial_controller_support",
+      "width": 289,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_adventure",
+      "title": "genre_adventure",
+      "width": 167,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_indie",
+      "title": "genre_indie",
+      "width": 134,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_simulation",
+      "title": "genre_simulation",
+      "width": 168,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "content_descriptor_some_nudity",
+      "title": "content_descriptor_some_nudity",
+      "width": 272,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "content_descriptor_adult_only",
+      "title": "content_descriptor_adult_only",
+      "width": 255,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "content_descriptor_general_mature",
+      "title": "content_descriptor_general_mature",
+      "width": 290,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "content_descriptor_frequent_nudity",
+      "title": "content_descriptor_frequent_nudity",
+      "width": 292,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_camera_comfort",
+      "title": "category_camera_comfort",
+      "width": 228,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_mouse_only_option",
+      "title": "category_mouse_only_option",
+      "width": 247,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_category_playable_at_your_own_pace",
+      "title": "category_category_playable_at_your_own_pace",
+      "width": 369,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_playable_without_timed_input",
+      "title": "category_playable_without_timed_input",
+      "width": 315,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_stereo_sound",
+      "title": "category_stereo_sound",
+      "width": 210,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_casual",
+      "title": "genre_casual",
+      "width": 144,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_dualshock_controller_support",
+      "title": "category_dualshock_controller_support",
+      "width": 314,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_dualsense_controller_support",
+      "title": "category_dualsense_controller_support",
+      "width": 314,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "content_descriptor_frequent_violence",
+      "title": "content_descriptor_frequent_violence",
+      "width": 305,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_custom_volume_controls",
+      "title": "category_custom_volume_controls",
+      "width": 284,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_adjustable_difficulty",
+      "title": "category_adjustable_difficulty",
+      "width": 252,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_surround_sound",
+      "title": "category_surround_sound",
+      "width": 227,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_stats",
+      "title": "category_stats",
+      "width": 153,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_rpg",
+      "title": "genre_rpg",
+      "width": 125,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_tracked_controller_support",
+      "title": "category_tracked_controller_support",
+      "width": 298,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_vr_only",
+      "title": "category_vr_only",
+      "width": 169,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_strategy",
+      "title": "genre_strategy",
+      "width": 156,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_keyboard_only_option",
+      "title": "category_keyboard_only_option",
+      "width": 264,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_save_anytime",
+      "title": "category_save_anytime",
+      "width": 210,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_adjustable_text_size",
+      "title": "category_adjustable_text_size",
+      "width": 254,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_early_access",
+      "title": "genre_early_access",
+      "width": 185,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_co_op",
+      "title": "category_co_op",
+      "width": 161,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_online_co_op",
+      "title": "category_online_co_op",
+      "width": 207,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_lan_co_op",
+      "title": "category_lan_co_op",
+      "width": 188,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_massively_multiplayer",
+      "title": "genre_massively_multiplayer",
+      "width": 243,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_free_to_play",
+      "title": "genre_free_to_play",
+      "width": 183,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_remote_play_on_tv",
+      "title": "category_remote_play_on_tv",
+      "width": 245,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_pvp",
+      "title": "category_pvp",
+      "width": 146,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_shared_split_screen_pvp",
+      "title": "category_shared_split_screen_pvp",
+      "width": 284,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_gamepad_recommended",
+      "title": "category_gamepad_recommended",
+      "width": 283,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_captions_available",
+      "title": "category_captions_available",
+      "width": 240,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_shared_split_screen_co_op",
+      "title": "category_shared_split_screen_co_op",
+      "width": 299,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_color_alternatives",
+      "title": "category_color_alternatives",
+      "width": 236,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_utilities",
+      "title": "genre_utilities",
+      "width": 149,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_subtitle_options",
+      "title": "category_subtitle_options",
+      "width": 225,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_racing",
+      "title": "genre_racing",
+      "width": 143,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_sports",
+      "title": "genre_sports",
+      "width": 143,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_steam_workshop",
+      "title": "category_steam_workshop",
+      "width": 231,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_steam_input_api_support",
+      "title": "category_steam_input_api_support",
+      "width": 287,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_hdr_available",
+      "title": "category_hdr_available",
+      "width": 207,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_online_pvp",
+      "title": "category_online_pvp",
+      "width": 192,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_cross_platform_multiplayer",
+      "title": "category_cross_platform_multiplayer",
+      "width": 298,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_design_illustration",
+      "title": "genre_design_illustration",
+      "width": 221,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_photo_editing",
+      "title": "genre_photo_editing",
+      "width": 192,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_includes_level_editor",
+      "title": "category_includes_level_editor",
+      "width": 258,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_animation_modeling",
+      "title": "genre_animation_modeling",
+      "width": 233,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_video_production",
+      "title": "genre_video_production",
+      "width": 216,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_lan_pvp",
+      "title": "category_lan_pvp",
+      "width": 173,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_touch_only_option",
+      "title": "category_touch_only_option",
+      "width": 241,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_vr_supported",
+      "title": "category_vr_supported",
+      "width": 208,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_vr_support",
+      "title": "category_vr_support",
+      "width": 192,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_education",
+      "title": "genre_education",
+      "width": 166,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_web_publishing",
+      "title": "genre_web_publishing",
+      "width": 202,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_game_development",
+      "title": "genre_game_development",
+      "width": 229,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_remote_play_on_tablet",
+      "title": "category_remote_play_on_tablet",
+      "width": 270,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_in_app_purchases",
+      "title": "category_in_app_purchases",
+      "width": 240,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_narrated_game_menus",
+      "title": "category_narrated_game_menus",
+      "width": 271,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_remote_play_on_phone",
+      "title": "category_remote_play_on_phone",
+      "width": 273,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_includes_source_sdk",
+      "title": "category_includes_source_sdk",
+      "width": 258,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_violent",
+      "title": "genre_violent",
+      "width": 146,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_gore",
+      "title": "genre_gore",
+      "width": 131,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_category_contrast_controls",
+      "title": "category_category_contrast_controls",
+      "width": 299,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_sexual_content",
+      "title": "genre_sexual_content",
+      "width": 200,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_software_training",
+      "title": "genre_software_training",
+      "width": 215,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_chat_speech_to_text",
+      "title": "category_chat_speech_to_text",
+      "width": 258,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "genre_audio_production",
+      "title": "genre_audio_production",
+      "width": 216,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_mmo",
+      "title": "category_mmo",
+      "width": 154,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    },
+    {
+      "field": "category_chat_text_to_speech",
+      "title": "category_chat_text_to_speech",
+      "width": 258,
+      "minWidth": 40,
+      "resizable": true,
+      "sorter": "number",
+      "headerSort": true
+    }
+  ]
+}

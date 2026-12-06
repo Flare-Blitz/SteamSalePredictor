@@ -1,69 +1,227 @@
 # SteamSalePredictor
-The objective of this project is to create a nn model that can accurately predict the number of days from the end of the last sale of a steam game until the next one.
 
-# File Architecture
-An outline of all folders, and the contained files
-- GameListDataset: This is where the Kaggle library steam_games.csv goes
-- CompileDataset: Directory for fetching the data from the external sources
-  - CreateGameList: Directory for querying the Kaggle dataset
-    - compile_game_list.py: queries steam_games.csv and outputs a list of 1000 games
-    - grouped_sample.csv: List of 1000 games
-  - Fetch Game Metadata: Directory for querying the Steam API
-    - fetch_game_metadata.py: Sends an API request to Steam to get metadata for each game in grouped_sample.csv
-    - game_metadata.json: Stores important Steam game metadata
-  - Fetch Sale History: directory for fetching steam game sales
-    - fetch_sale_data.py: Takes each steam game in game_metadata.json and fetches all sale data up to January 1st 2022. Generates sale_history.json
-    - sale_history_example.json: Example of the first 3 games for sale_history.json. Used due to sale_history.json's large file size
-- MachineLearning: Directory contains the machine learning code
-  - CreateDataset: Directory for assembling a completed dataset with some pre-processing
-    - create_dataset.py: Creates the dataset used to train the models. Saves dataset to sale_dataset.csv
-  - ModelRunning: Directory for running the model cleaning, analysis, and creation code
-    - data_cleaning.ipynb: Notebook used to perform data analysis, cleaning, model creation, and evaluation.
+This project collects Steam game metadata and sale history, builds a training
+dataset, and trains a regression model to estimate how many days pass between
+qualifying sales. The prediction workflow can also estimate when a searched
+Steam game may go on sale again.
 
+## Use the predictor
 
-# Data Collection
+From the repository root, run:
 
-The first step of this game is to collect the desired data for each game. 
+```bash
+python game_sale_predictor.py
+```
 
-## Required Setup to collect data
+Enter a game's name when prompted. The program searches the Steam store, fetches
+the game's current metadata and IsThereAnyDeal sale history, and prints the
+predicted sale interval and (when a previous sale end is available) an expected
+sale date and days remaining. If the expected date has already passed, it
+reports how many days ago it was. When there is no exact Steam search match,
+the first search result is used, so check the selected app ID printed in the
+terminal.
 
-### API Key Required
-This project useds the IsThereAnyDeal API to collect steam sale history.
-To use it, create a .env file that is a copy of .env.example, and replace
-ITAD_API_KEY value with an API key obtained from IsThereAnyDeal.com
+The predictor can also be called from Python:
 
-### Kaggle Dataset used
-There are over 100,000 games on steam, and querying each one via the Steam API
-would provide a too many requests error. Insead, I am using a kaggle dataset found here: https://www.kaggle.com/datasets/fronkongames/steam-games-dataset
-Its over 1 GB, so it is not stored in the Git repo. I used this to filter down the list of steam games to a more reasonable 1000.
+```python
+from game_sale_predictor import predict_sale, predict_sale_details
 
-## Fetch list of games
-First, I needed compile a list of 1000 games. To perform this, rather than use a large amount of queries to the Steam store API key for the metadata of every game, which would take a very long time due to rate limiting, I decided it would be better to use a pre-assembled Kaggle dataset of all Steam games. This dataset has a few mistakes, and is missing data I would desire, but it will work for assembling a list of games before I fetch the metadata for each game.
+# The predicted interval between sales, in days.
+interval_days = predict_sale("Hollow Knight")
+print(interval_days)
 
-`CompileDataset/CreateGameList/compile_game_list.py` queries the kaggle database, which is stored in `GameListDataset/steam_games.csv`, and groups the data by several different categories. It groups the data by price range, release date range, and the range of how many games their publisher made. The data is grouped to ensure diversity in the games selected. Then, steam games for each category are randomly sampled from the kaggle dataset, while ensuring that each group has representation proportional to how many games are in that group, with a minimum of 3 games per group. The game IDs, and the group information for auditing purposes, are stored in `grouped_sample.csv`
+# Detailed information, including the previous sale end and expected date.
+details = predict_sale_details("Hollow Knight")
+print(details.expected_sale_date)
+print(details.expected_days_remaining)
+```
 
-## Grab game metadata
-Now that a list of steam games has been compiled, updated metadata for each game needs to be fetched. `CompileDataset/FetchGameMetadata/fetch_game_metadata.py` goes through each app_id in grouped_sample, and queries the steampowered api to fetch the metadata for each game. The program only performs 1 query per 2 seconds, to prevent potential rate limiting. https://steamcommunity.com/dev/apiterms
+`predict_sale()` returns the predicted interval in days. The detailed function
+returns a `SalePrediction` with `predicted_interval_days`, `current_date`,
+`previous_sale_end`, `expected_sale_date`, and `expected_days_remaining`.
+Expected date and days remaining are `None` when a previous qualifying sale end
+cannot be found.
 
-## Fetch sale history
-The steam metadata doesn't contain the sale history of the game, so the IsThereAnyDeal API needs to be queried to fetch all of the sale history. For each steam game, I query ITAD API for the ITAD_ID for that game, then query the API for the sale history of the game, up to January 1st, 2022. The complete response is stored in sale_history.json. the file size is too large to put on the github, so you can either run the code yourself to see the file (it will take several minutes), or you can see an example of the first 3 rows fetched in sale_history_example.json.
+### Predictor requirements
 
-### Steam game metadata
-Fetch current metadata for each app in `CompileDataset/CreateGameList/grouped_sample.csv`:
+The predictor needs:
+
+- The model artifact at
+  `MachineLearning/ModelRunning/xgboost_regressor_charges.pkl`.
+- The sample game list at `CompileDataset/CreateGameList/grouped_sample.csv`,
+  used to look up publisher game counts for sampled games.
+- An IsThereAnyDeal API key in the root `.env` file. Copy `.env.example` to
+  `.env` and set `ITAD_API_KEY` to your key.
+- Network access to the Steam Store and IsThereAnyDeal APIs.
+
+The model artifact is created by the model-testing notebook described below.
+The `.env` file and large source/generated datasets are local files and are not
+included in the repository. If the model or sample file is missing, complete
+the corresponding data/model workflow before using the predictor.
+
+## Setup
+
+Use Python 3.10 or later. Create and activate a virtual environment from the
+repository root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows PowerShell, activate it with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+There is not currently a dependency manifest in the repository. Install the
+packages used by the data pipeline and predictor with:
+
+```bash
+python -m pip install numpy pandas requests python-dotenv joblib scikit-learn xgboost
+```
+
+To run `model_testing.ipynb`, also install its notebook and visualization/model
+comparison dependencies:
+
+```bash
+python -m pip install jupyter matplotlib lightgbm
+```
+
+## Project layout
+
+```text
+.
+├── CompileDataset/
+│   ├── CreateGameList/
+│   │   ├── compile_game_list.py
+│   │   ├── grouped_sample.csv
+│   │   └── test_compile_game_list.py
+│   ├── FetchGameMetadata/
+│   │   ├── fetch_game_metadata.py
+│   │   └── game_metadata.json
+│   └── FetchSaleHistory/
+│       ├── fetch_sale_data.py
+│       ├── sale_history.json
+│       └── sale_history_example.json
+├── GameListDataset/
+│   └── steam_games.csv
+├── MachineLearning/
+│   ├── CreateDataset/
+│   │   ├── create_dataset.py
+│   │   └── sale_dataset.csv
+│   └── ModelRunning/
+│       ├── model_testing.ipynb
+│       └── xgboost_regressor_charges.pkl
+├── game_sale_predictor.py
+└── test_game_sale_predictor.py
+```
+
+`GameListDataset/steam_games.csv`, `FetchSaleHistory/sale_history.json`, the
+trained model, and other generated files may be local or generated artifacts;
+their presence and tracking can vary by checkout. The `sale_history_example.json`
+file is a small example of the sale-history data format.
+
+## Build the data and model
+
+The stages below run from the repository root unless a different working
+directory is specified.
+
+### 1. Prepare the source game list
+
+Download the Steam games CSV from the
+[Kaggle Steam Games Dataset](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset)
+and place it at `GameListDataset/steam_games.csv`. The source dataset is large
+and is not included in this repository.
+
+Generate a diverse, stratified sample of 1,000 games:
+
+```bash
+python CompileDataset/CreateGameList/compile_game_list.py
+```
+
+The script filters the source data and samples across release-date, price, and
+publisher-size groups. It writes `CompileDataset/CreateGameList/grouped_sample.csv`,
+which includes Steam app IDs and publisher game counts.
+
+### 2. Fetch Steam metadata
 
 ```bash
 python CompileDataset/FetchGameMetadata/fetch_game_metadata.py
 ```
 
-The script writes `CompileDataset/FetchGameMetadata/game_metadata.json` as a JSON
-list, preserving the input order and `publisher_game_count`. It fetches each
-app's list price and the currency Steam returns, without currency conversion or
-a forced country. The numeric `price` is the API's `initial` amount divided by
-100. The output includes Steam's content-descriptor notes as a string array.
-Free games remain in the output with null `price` and `currency`; their app IDs
-are printed. Failed requests are retried up to three times, each
-attempt is spaced at least two seconds from the previous request, and the
-affected record is retained with a `fetch_error` field.
+This fetches app details for the sampled games and writes
+`CompileDataset/FetchGameMetadata/game_metadata.json`. Requests are spaced to
+reduce rate limiting; failed records are retained with a `fetch_error` field,
+and free games remain in the output with null price/currency.
 
-### ItThereAnyDeal API
-Docs Site: https://docs.isthereanydeal.com/
+### 3. Fetch sale history
+
+Set `ITAD_API_KEY` in `.env`, then run:
+
+```bash
+python CompileDataset/FetchSaleHistory/fetch_sale_data.py
+```
+
+The script maps each Steam app to an IsThereAnyDeal game and collects Steam
+price history for the US from January 1, 2022 onward. It writes
+`CompileDataset/FetchSaleHistory/sale_history.json`. This file can be large and
+is excluded from version control.
+
+### 4. Create the model dataset
+
+```bash
+python MachineLearning/CreateDataset/create_dataset.py
+```
+
+This combines the Steam metadata and sale history into
+`MachineLearning/CreateDataset/sale_dataset.csv`. It creates one row for each
+qualifying sale event (discount of at least 20%), with game metadata and sale
+history features. `target_days` is the target interval in days.
+
+### 5. Explore, evaluate, and save the model
+
+Run the notebook with its working directory set to `MachineLearning/ModelRunning`.
+For example:
+
+```bash
+cd MachineLearning/ModelRunning
+jupyter notebook model_testing.ipynb
+```
+
+`model_testing.ipynb` reads `../CreateDataset/sale_dataset.csv`. It explores
+target and feature distributions, inspects missing values, removes rows without
+a price and infrequent category/genre features, then compares several
+regressors against baseline models. It groups train/validation/test splits by
+`app_id` so a game's rows do not leak across splits, imputes missing numeric
+features, evaluates the selected XGBoost model, and plots its results.
+
+Run all cells in order. The final cell saves the fitted preprocessing and
+XGBoost estimator together as
+`MachineLearning/ModelRunning/xgboost_regressor_charges.pkl`. The predictor
+loads this artifact, so rerun the notebook's final cell whenever the model or
+dataset changes.
+
+## Tests
+
+Run the project's unit tests from the repository root:
+
+```bash
+python -m unittest test_game_sale_predictor CompileDataset.CreateGameList.test_compile_game_list -v
+```
+
+The tests cover game-list sampling and the predictor's result and model-input
+behavior. They do not make real Steam or IsThereAnyDeal requests.
+
+## Additional scripts and data notes
+
+- `FetchPriceHistory.py` is an earlier, standalone IsThereAnyDeal API helper.
+  The main collection workflow uses `CompileDataset/FetchSaleHistory/fetch_sale_data.py`.
+- `GameListDataset/steam_games.csv` comes from Kaggle; validate its entries
+  before relying on them as Steam metadata.
+- `CompileDataset/FetchGameMetadata/fetch_game_metadata.py` uses Steam's
+  appdetails endpoint. See the
+  [Steam Web API terms](https://steamcommunity.com/dev/apiterms).
+- Sale-history collection and live predictions use the
+  [IsThereAnyDeal API](https://docs.isthereanydeal.com/).

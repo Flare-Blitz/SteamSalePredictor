@@ -1,0 +1,542 @@
+{
+  "fields": [
+    {
+      "name": "app_id",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "format": "default"
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "format": "default"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "format": "default"
+    },
+    {
+      "name": "coming_soon",
+      "type": "boolean",
+      "format": "default"
+    },
+    {
+      "name": "publisher_game_count",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "release_year",
+      "type": "year",
+      "format": "default"
+    },
+    {
+      "name": "release_month",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "release_day",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_single_player",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_multi_player",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_shared_split_screen",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_steam_achievements",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_full_controller_support",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_steam_trading_cards",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_steam_cloud",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_steam_leaderboards",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_remote_play_together",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_family_sharing",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_action",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "sales_since_cutoff",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "last_sale_year",
+      "type": "year",
+      "format": "default"
+    },
+    {
+      "name": "last_sale_month",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "last_sale_day",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "average_time_between_sales",
+      "type": "number",
+      "format": "default"
+    },
+    {
+      "name": "average_discount",
+      "type": "number",
+      "format": "default"
+    },
+    {
+      "name": "max_discount",
+      "type": "number",
+      "format": "default"
+    },
+    {
+      "name": "last_discount",
+      "type": "number",
+      "format": "default"
+    },
+    {
+      "name": "previous_discount_length",
+      "type": "number",
+      "format": "default"
+    },
+    {
+      "name": "has_previous_sale",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "target_days",
+      "type": "number",
+      "format": "default"
+    },
+    {
+      "name": "category_partial_controller_support",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_adventure",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_indie",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_simulation",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "content_descriptor_some_nudity",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "content_descriptor_adult_only",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "content_descriptor_general_mature",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "content_descriptor_frequent_nudity",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_camera_comfort",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_mouse_only_option",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_category_playable_at_your_own_pace",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_playable_without_timed_input",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_stereo_sound",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_casual",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_dualshock_controller_support",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_dualsense_controller_support",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "content_descriptor_frequent_violence",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_custom_volume_controls",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_adjustable_difficulty",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_surround_sound",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_stats",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_rpg",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_tracked_controller_support",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_vr_only",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_strategy",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_keyboard_only_option",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_save_anytime",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_adjustable_text_size",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_early_access",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_co_op",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_online_co_op",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_lan_co_op",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_massively_multiplayer",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_free_to_play",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_remote_play_on_tv",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_pvp",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_shared_split_screen_pvp",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_gamepad_recommended",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_captions_available",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_shared_split_screen_co_op",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_color_alternatives",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_utilities",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_subtitle_options",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_racing",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_sports",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_steam_workshop",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_steam_input_api_support",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_hdr_available",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_online_pvp",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_cross_platform_multiplayer",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_design_illustration",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_photo_editing",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_includes_level_editor",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_animation_modeling",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_video_production",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_lan_pvp",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_touch_only_option",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_vr_supported",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_vr_support",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_education",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_web_publishing",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_game_development",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_remote_play_on_tablet",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_in_app_purchases",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_narrated_game_menus",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_remote_play_on_phone",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_includes_source_sdk",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_violent",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_gore",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_category_contrast_controls",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_sexual_content",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_software_training",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_chat_speech_to_text",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "genre_audio_production",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_mmo",
+      "type": "integer",
+      "format": "default"
+    },
+    {
+      "name": "category_chat_text_to_speech",
+      "type": "integer",
+      "format": "default"
+    }
+  ],
+  "missingValues": [
+    ""
+  ]
+}

@@ -109,7 +109,7 @@ def _price_fields(data: dict[str, Any]) -> tuple[float | None, str | None]:
 
 def normalize_game(
     app_id: int,
-    publisher_game_count: int,
+    publisher_game_count: int | None,
     data: dict[str, Any],
 ) -> dict[str, Any]:
     """Select and normalize the metadata fields used by the sale checker."""
